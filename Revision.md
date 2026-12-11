@@ -2171,3 +2171,72 @@ return ans;
 }
 }
 ```
+
+# DFS of Graph
+```java
+class Solution {
+    public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+        // code here
+        // now dfs 
+/* pehle 0 aata h then uska neigbour 2 then uska neighbour
+4 ab uska neighbour nhi h to fhr usko stack recursive call m add kr 
+do --> 
+0
+2
+4
+
+fhr iske baad recursive stack se element nikalenge --> 0 --> 2 --> 4 
+
+then uska neighbour 3 aata h  fhr uska koi neighbour n hota to vo 
+//recursive stack m add ho jata h 
+3
+// fhr recursive stack se element niklta h
+
+// fhr 
+1 
+fhr 1 aata h
+so o/p --> 0,2,4,3,1
+
+
+working
+    0 --> 2 -- 4), 3, 1 --> 
+    sbse pehle 0 insert kiya add kiya ans m --> 0
+    again dfs call kiya 0 se 
+    node 0 visited mark hota h fhr uske neighbour --> 2 
+    visited mark hua 2--> 2 add hua --> 0, 2
+    again 2 k neighbour chech hota h --> 4
+    node 4 visited mark hota h add hota h --> 0, 2, 4
+    fhr uske neighbour nhi hote so recursively stack call hota h
+    
+    now 0 k next neighbour h so call wha tk aaegi
+    3 node 3 visited --> add --> 0,2,4,3
+    now 0 k upnext neighbour --> 1 --> add --> 0,2,4,3,1
+    
+    
+    sbse pehle ans krke arraylist lenge
+    */
+    ArrayList<Integer> ans = new ArrayList<>();
+    // ans.add(0);
+    // ek visited mark krne k liye array lenge
+    boolean[] visited = new boolean[adj.size()];
+    visited[0]  = true;
+    // all dfs starts from 0 
+    dfs(0, visited, ans, adj);
+    // ab stack rcursive call se element nikale
+    return ans;
+}
+// hume ek new fn bnana pdega jo sirf dfs dfs bs depth tk jaega
+    public void dfs(int start, boolean[] visited, ArrayList<Integer>ans,ArrayList<ArrayList<Integer>> adj ){
+        int node = start;
+        visited[start]  = true;
+        ans.add(start);
+        for(int neighbour: adj.get(node)){
+            if(!visited[neighbour]){
+                // visited[neighbour]  = true;
+                dfs(neighbour, visited, ans, adj);
+            }
+        }
+    }
+}
+
+```
