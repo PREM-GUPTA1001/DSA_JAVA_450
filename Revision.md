@@ -2130,3 +2130,44 @@ class Solution {
 }
 
 ```
+
+# ----------------------(Graph)--------------------------
+# . BFS Traversal of Grah
+```java
+// Input: adj[][] = [[2, 3, 1], [0], [0, 4], [0], [2]]
+				// i-> 0 ,       1 ,    2,    3,   4 
+// our graph looks --> 0 --> 2 -->( 4),3,1
+// Output: [0, 2, 3, 1, 4]
+
+// we need to traverse accordingly 0 2 3 1 4 it specifies that there is an structure that we observe like first in first out
+class Solution {
+    public ArrayList<Integer> bfs(ArrayList<ArrayList<Integer>> adj) {
+// firstly we inserted in queue by default 0 bcz bfs start's from 0 then till queue is not empty we take neighbour of that node
+// 0--> 2,3,1 --> if neighbours are n't visited so we add into queue
+
+// firstly we take queue for this
+Queue<Integer> q = new LinkedList<>();
+q.offer(0);
+// take visited boolean array for that of size vertex --> adj list size
+boolean[] visited = new boolean[adj.size()];
+// take array list for return ans
+ArrayList<Integer> ans = new ArrayList<>();
+visited[0] = true;
+
+while(!q.isEmpty()){
+	int first = q.poll();
+	ans.add(first); // 0
+	// now check neighbours
+for(int neighbour: adj.get(first)){
+// 0 --> 2,3,1
+	if(!visited[neighbour]){
+		// means neighbour visit n hua abhi
+		visited[neighbour] = true;
+		q.offer(neighbour)
+    }
+}
+}
+return ans;
+}
+}
+```
