@@ -112,6 +112,81 @@ class Solution {
 }
 ```
 
+# Prim's Algo
+```java
+class Solution {
+    public int primMST(ArrayList<ArrayList<ArrayList<Integer>>> adj) {
+
+
+/*
+working:-- 
+sbse pehle ek node select kro yha humne 0 select kiya
+then with the help of priority queue we get min weight first
+now move on that node which have min & less wght mark that node 
+visited and add wght of that node which are n't visited
+if that node is already visiting then we skip that node
+pehle wgt, node aaya
+then wht add hoga total wgt m 
+aur vo node visited mark ho jaega
+then uske neighbour check krenge jo visit n hua ho
+usko pq m add krenge 
+
+till pq.isEmpty n ho
+fhr wgt, node nikalenge
+already visited hua so skip that iteration
+visited mark krenge 
+wgt add krenge
+neighbour --> not visited --> add in pq 
+
+at last return total_wgt 
+
+
+*/
+
+
+        int V = adj.size();
+
+        boolean[] visited = new boolean[V];
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) -> Integer.compare(a[0], b[0])
+        );
+
+        // {weight, node}
+        pq.offer(new int[]{0, 0});
+
+        int totalWeight = 0;
+
+        while (!pq.isEmpty()) {
+
+            int[] curr = pq.poll();
+
+            int weight = curr[0];
+            int node = curr[1];
+
+            if (visited[node]) {
+                continue;
+            }
+
+            visited[node] = true;
+            totalWeight += weight;
+
+            for (ArrayList<Integer> edge : adj.get(node)) {
+
+                int neighbour = edge.get(0);
+                int edgeWeight = edge.get(1);
+
+                if (!visited[neighbour]) {
+                    pq.offer(new int[]{edgeWeight, neighbour});
+                }
+            }
+        }
+
+        return totalWeight;
+    }
+}
+```
+
 # Computational Geometry
 
 ```java
