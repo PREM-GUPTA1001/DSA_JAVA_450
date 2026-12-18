@@ -1,6 +1,6 @@
 # -------------------(Hamiltonian_Path)-------------
-- **Expected Time Complexity:** O(n!)
-- **Expected Auxiliary Space Complexity:** O(n + m)
+- **Time Complexity: \(O(V V!)**
+- **Auxiliary Space Complexity: (O(V)) for vis[] and recursion stacK.**
 ```java
 class Solution {
 
